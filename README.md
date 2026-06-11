@@ -73,6 +73,33 @@ This is the frontend for a registration module that talks to a .NET backend API 
 
    The app will be available at `http://localhost:5173`.
 
+## Running with Docker
+
+The app can also be built and served as a static site via Docker (Nginx).
+
+**Using Docker Compose (recommended):**
+
+```bash
+docker compose up --build
+```
+
+The app will be available at `http://localhost:8080`.
+
+By default it points to `https://localhost:7014`. To use a different backend URL, set `VITE_API_BASE_URL` in a `.env` file (read by Compose) or as an environment variable before running:
+
+```bash
+VITE_API_BASE_URL=https://localhost:7014 docker compose up --build
+```
+
+**Using Docker directly:**
+
+```bash
+docker build -t registration-frontend --build-arg VITE_API_BASE_URL=https://localhost:7014 .
+docker run -p 8080:80 registration-frontend
+```
+
+> Note: `VITE_API_BASE_URL` is baked into the static build at image-build time (Vite env vars are resolved at build time, not runtime), so the image must be rebuilt if the backend URL changes.
+
 ## Available scripts
 
 | Script            | Description                                  |
